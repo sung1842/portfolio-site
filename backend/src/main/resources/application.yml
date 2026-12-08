@@ -1,4 +1,7 @@
 spring:
+  config:
+    # 프로젝트 루트의 .env 를 읽습니다. (backend 폴더에서 실행해도, 루트에서 실행해도 동작)
+    import: "optional:file:.env[.properties],optional:file:../.env[.properties]"
   application:
     name: backend
   datasource:
@@ -6,7 +9,7 @@ spring:
     # Docker MySQL 주소 (포트 주의)
     url: jdbc:mysql://localhost:3307/mydb?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true&createDatabaseIfNotExist=true
     username: root
-    password: REMOVED_PASSWORD
+    password: ${MYSQL_ROOT_PASSWORD}
 
   jpa:
     hibernate:

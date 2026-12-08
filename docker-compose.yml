@@ -5,7 +5,7 @@ services:
     container_name: portfolio-db
     restart: always
     environment:
-      MYSQL_ROOT_PASSWORD: REMOVED_PASSWORD
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?.env 파일에 MYSQL_ROOT_PASSWORD 를 설정하세요}
       MYSQL_DATABASE: mydb
     ports:
       - "3307:3306" # 로컬:컨테이너
